@@ -20,3 +20,20 @@ The project is heavily inspired by [DAPS](https://github.com/Drazzilb08/daps) an
 ### Gdrives
 ![Gdrives](https://github.com/user-attachments/assets/7a5bcca7-1a17-4a88-97d9-2b5e5758e1f5)
 *The Gdrives page allows users to subscribe and sync community drives containing their favorite posters.*
+
+### Poster Search
+![Poster Search](https://github.com/user-attachments/assets/59927533-859a-42ce-b848-b6e1d7e3d5f4)
+*Search community drives to view and check for availability.*
+
+### Plex Upload
+![Plex Upload](https://github.com/user-attachments/assets/0182ca97-7bb3-4dcb-8b67-7a51ff69b708)
+*Use Plex Upload to send posters directly to Plex using the API.*
+
+### Community Requests
+![Requests](https://github.com/user-attachments/assets/6520bdae-1073-4ea9-97b2-ee2e310e8db4)
+*Connect Discord using safe OAuth to make and fulfill poster requests.*
+
+### IDarr
+![IDarr](https://github.com/user-attachments/assets/83e9533e-2b7d-40e9-a54b-cb3e12228ffc)
+*Poster makers can use the built in IDarr tool to properly sync to Gdrives and rename posters using community standards.*
+
