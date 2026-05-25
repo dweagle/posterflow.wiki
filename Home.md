@@ -37,3 +37,15 @@ The project is heavily inspired by [DAPS](https://github.com/Drazzilb08/daps) an
 ![IDarr](https://github.com/user-attachments/assets/83e9533e-2b7d-40e9-a54b-cb3e12228ffc)
 *Poster makers can use the built in IDarr tool to properly sync to Gdrives and rename posters using community standards.*
 
+### Maker Tools
+![Maker Tools](https://github.com/user-attachments/assets/ba3ea1d1-da19-450c-9d1a-5c7109849557)
+*TMDB movie, shows, and poster/logo searches are directly built in along with new season and release monitoring.*
+
+### Logging
+![Logs](https://github.com/user-attachments/assets/ba9f5ce0-e24c-48f2-b019-785476ddf1d5)
+*Easily view system and job logging.*
+
+### Settings
+![Settings](https://github.com/user-attachments/assets/232785b0-6e4e-40a1-83f0-85c4f12a8255)
+*A central location for media server instances, security, rclone/gdrive configuration, etc.*
+
