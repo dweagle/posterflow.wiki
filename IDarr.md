@@ -24,6 +24,8 @@ IDarr uploads to your own Google Drive, which needs the **OAuth client** set up 
 | Auto-Rename Single Item on Upload | Renames a single dropped file straight away. |
 | Auto-Upload to GDrive after Rename | Syncs to your drive once the rename is done. |
 
+**Episode cards.** An Assets Drive target can hold a `cards/` folder beside `logos/`, `backgrounds/` and `squareart/`. A card's file name ends with its episode, like `Show (2020) - S01E01.jpg`. IDarr looks the show up once for all of its cards, adds the ids, and keeps the episode at the end of the name. Cards are saved as JPG. A file in `cards/` whose name ends with no episode is skipped. A card dropped on Quick Add goes to `cards/` by its name.
+
 **Pending Matches.** Files IDarr could not match by itself wait here. Open one to pick the right title from the candidates, or dismiss it.
 
 **Run & Cache Actions.** Maintenance for when something went wrong:

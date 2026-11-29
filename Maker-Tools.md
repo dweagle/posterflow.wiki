@@ -34,6 +34,8 @@ The Artwork Finder is for logos, backgrounds and square art.
 | Batch Pull | Does the same for many titles at once, from the same media the Asset Renamer works with. |
 | My Drive | Shows what your artwork drive already holds. |
 
+For a TV show, **Episode cards** at the bottom of a title's artwork opens a season picker. Each episode of the season is listed with the still the source tab has for it: TMDB's on the TMDB tab, TheTVDB's on the TheTVDB tab. TheTVDB keeps its episode stills small, 640 by 360, so TMDB is the better pick when it has one. The fanart.tv and Apple TV tabs have no episode stills, so they show no Episode cards. **Add** saves one as that episode's card, and **Add all** saves every episode that has a still and no card yet. Cards go into the artwork folder's `cards/` folder, named for their episode. Batch Pull does not fetch cards.
+
 An artwork folder is an IDarr sync target with **Assets Drive** switched on. **Add artwork scope** takes you there. See [IDarr](IDarr).
 
 ## Reminders

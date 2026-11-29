@@ -7,7 +7,7 @@ Asset Manager is the core of PosterFlow. It turns the files synced from your dri
 | [Workflow](#workflow) | Runs every step in order: sync, rename, border, upload, detect unmatched. |
 | [Asset Renamer](#asset-renamer) | Matches synced files to your library and places them, renamed, in the destination folder. |
 | [Border Replacer](#border-replacer) | Adds, replaces or removes poster borders, with holiday schedules and rules. |
-| [Unmatched Assets](#unmatched-assets) | Lists what in your library still has no poster, logo, backdrop or square art. |
+| [Unmatched Assets](#unmatched-assets) | Lists what in your library still has no poster, logo, backdrop, square art or episode card. |
 | [Drive Priority](#drive-priority) | Decides which drive wins when several have the same asset. |
 | [Settings](#settings) | Where the renamed files go and how they get there. |
 
@@ -41,12 +41,23 @@ The renamer matches each synced file to a movie, show, season or collection and 
 
 | Setting | What it does |
 |---|---|
-| Include | Which asset types a run handles: Posters, Logos, Backgrounds, Square Art. Posters come from poster drives; the other three come from artwork drives. Unmatched detection checks only the selected types. |
+| Include | Which asset types a run handles: Posters, Logos, Backgrounds, Square Art, Episode Cards. Posters come from poster drives; the others come from artwork drives. Unmatched detection checks only the selected types. |
 | Auto-Run Border Replacer | Runs the Border Replacer after a standalone rename. Asset Upload also follows this switch, so turn it on if uploads should be bordered. |
 | Auto-Run Asset Cleanup | Removes folders for media that is gone, and stale duplicate folders left after a rename. |
 | Also remove unknown/stray folders | Also deletes folders that match nothing and carry no usable id or title. Riskier. |
 
 If Kometa reads the same folder, keep `dimensional_asset_rename: false` in Kometa's settings. With it on, Kometa renames placed `logo.png` files to `background.png`.
+
+**Episode Cards**
+
+An episode card is the image shown for one episode. Artwork drives can carry them in a `cards/` folder, one file per episode, named `Show (2020) - S01E01.jpg`. With **Episode Cards** switched on in Include:
+
+- The renamer places each card in its show's folder as `S01E01.jpg`. In a flat destination it is `Show (2020)_S01E01.jpg`. These are the names Kometa reads.
+- Cards are placed only for a series, and only for the seasons its library entry lists.
+- When two drives have cards for the same season, the drive higher in [Drive Priority](#drive-priority) supplies the whole season. Two makers' styles are never mixed inside one season.
+- Asset Cleanup removes a placed card when no drive provides it any more. This includes cards you put in a show's folder by hand, so put your own cards in an artwork drive's `cards/` folder instead.
+
+With Episode Cards switched off, `S01E01` files in the destination are left alone: they are never placed, uploaded as a poster, bordered or removed. The same goes for season backgrounds (`Season01_background.jpg`) and for artwork under other names Kometa reads, such as `fanart.jpg` or `clearlogo.png`.
 
 **Library Selection** picks which libraries of each media server the renamer works for. Only media from ticked libraries is processed.
 
@@ -99,9 +110,11 @@ A rule gives a specific border to the items that match a Plex **label**, **genre
 
 ![Unmatched Assets](images/asset-manager-unmatched.png)
 
-This tab lists what in your library has no artwork yet. The buttons at the top switch between **Posters**, **Logos**, **Backdrops** and **Square Art**.
+This tab lists what in your library has no artwork yet. The buttons at the top switch between **Posters**, **Logos**, **Backdrops**, **Square Art** and **Episode Cards**.
 
 Each card (Movies, Series, Season Posters, Collections) shows the total, how many have artwork, and the first few that are missing. The tag on a missing item names the Radarr or Sonarr instance, or the media server library, it comes from. Season Posters lists each series with the seasons it is missing. **View All** opens the whole list.
+
+**Episode Cards** is counted per episode. It lists every episode your media servers have and marks the ones with no card file in the show's folder. The card shows how many episodes have a card, how many shows have every card, and each show with the episodes it is missing. Episodes come from the libraries selected for Asset Upload, so this view needs a media server. Episode Cards is checked only while it is switched on in the Asset Renamer's Include.
 
 | Button | What it does |
 |---|---|
@@ -129,11 +142,19 @@ When several drives have a poster for the same title, the drive higher in the li
 2. Drag drives from **Available Drives** into **Priority Order**. Only subscribed drives are offered.
 3. Drag within the list to change the order, then Save.
 
-**Artwork Drives** does the same for logo, backdrop and square art drives.
+**Artwork Drives** does the same for logo, backdrop, square art and episode card drives.
 
 ![Drive Usage](images/asset-manager-drive-usage.png)
 
 **Drive Usage** shows where every file placed by the last rename came from, and what each drive could have supplied. Open a drive to browse its posters, compare the versions several drives have of one title side by side, and pin one drive's poster for a title to override the priority order.
+
+Episode cards are counted with the artwork drives, one per card:
+
+- A show's row has one badge per season of cards, such as **S01 cards (10)**. Click it to step through that season's cards.
+- **Not used** lists the cards a drive has for a season that a higher drive supplied. This includes cards for episodes the higher drive has no card for, because a season comes from one drive.
+- **Use this card** under a card's preview pins that one card to its episode.
+- The compare button on a show's row opens its cards side by side: one column per drive, one row per episode, a season at a time. **Use** above a card pins it, and a card a drive does not have reads "not offered".
+- **Use set** on a show's row, for an artwork drive, takes that drive's logo, background and square art, and every season of cards it has for the show.
 
 ## Settings
 

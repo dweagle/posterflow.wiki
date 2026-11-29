@@ -31,6 +31,8 @@ A new preset drive is marked with a **New** badge in the sidebar until you open 
 
 Artwork drives hold logos, backgrounds and square art. They are managed apart from poster drives. Each artwork drive is expected to contain `logos/`, `backgrounds/` and `squareart/` folders.
 
+A drive can also carry episode cards in a `cards/` folder, one file per episode, named `Show (2020) - S01E01.jpg`. Cards are one image per episode, so a drive does not download them until you tick **Episode Cards** when subscribing, or later in the drive's settings.
+
 The controls are the same as on the Posters tab.
 
 ## After subscribing

@@ -17,7 +17,7 @@ The four buttons at the top start the jobs you run most, without opening [Asset 
 
 ## Coverage
 
-The coverage card shows how many of your movies, series, seasons and collections have a poster, and how many are missing. The tabs above it switch the card between **Posters**, **Logos**, **Backgrounds** and **Square Art**.
+The coverage card shows how many of your movies, series, seasons and collections have a poster, and how many are missing. The tabs above it switch the card between **Posters**, **Logos**, **Backgrounds**, **Square Art** and **Episode Cards**. Episode Cards counts episodes: how many of the episodes on your media servers have a card file.
 
 The numbers come from the last Unmatched Assets run. **View Details** opens the full list on [Asset Manager](Asset-Manager) → Unmatched Assets.
 

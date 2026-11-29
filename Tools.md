@@ -23,17 +23,23 @@ For Sonarr and Radarr, every instance has its own profiles, so a 4K instance can
 
 | Tool | What it does |
 |---|---|
-| Clean up Plex uploads | Plex keeps every image ever uploaded to an item. This removes the superseded ones, for the image types you switch on. The images Plex shows stay. |
-| Reset Plex images | Puts the chosen image types of every item back to the server's own artwork. Badges and PosterFlow's uploads of that type are discarded; the next Asset Upload run sends yours again. |
+| Clean up Plex uploads | Plex keeps every image ever uploaded to an item. This removes the superseded ones, for the image types you switch on: posters, backgrounds, logos, square art and episode cards. The images Plex shows stay. |
+| Reset Plex images | Puts the chosen image types of every item back to the server's own artwork. Badges and PosterFlow's uploads of that type are discarded; the next Asset Upload run sends yours again. An item already on one of Plex's own images is left as it is. With the Metadata folder set, PosterFlow finds those on disk: an item whose upload folder holds no uploaded file is skipped without asking Plex, which makes a reset of a big library much quicker. Uploads from other apps are files in that folder too, so they are still reset. |
 
-**Metadata folders.** Clean up Plex uploads needs to reach Plex's `Metadata` folder, because Plex has no way to remove old uploads itself. Enter the folder as PosterFlow sees it and press **Check**. Setup, including the `EXTRA_GROUPS` container setting, is described on the [Install](Install) page and under **Setup tips** on the card.
+**Episode cards.** A new Clean up Plex uploads profile has Episode cards ticked. A profile saved before episode cards existed keeps its own choices, so tick it there. In Reset Plex images the Episode cards switch is off until you tick it. After a card reset, the next Asset Upload run sends your card files again, and the next [Overlays](Overlays) run badges cards again where a card overlay applies.
+
+**Only PosterFlow's.** Both reset tools have an **Only PosterFlow's** switch, off by default. Off, every item is reset, including images other apps uploaded. On, only the images PosterFlow uploaded or badged are reset, and other apps' work is left alone. Items PosterFlow never touched are skipped without asking the server.
+
+**Check every item.** Reset Plex images has a **Check every item** switch, off by default. Off, with the Metadata folder set, an item with no uploaded file on disk is skipped. On, Plex is asked about every item, which is slower. Turn it on when items show a blank image: that happens when the upload Plex was showing is gone from disk, so the folder is empty although Plex still points at it. Without a Metadata folder every item is asked anyway.
+
+**Metadata folders.** Clean up Plex uploads needs to reach Plex's `Metadata` folder, because Plex has no way to remove old uploads itself. Reset Plex images uses the same folder to skip items with nothing uploaded. Enter the folder as PosterFlow sees it and press **Check**. Setup, including the `EXTRA_GROUPS` container setting, is described on the [Install](Install) page and under **Setup tips** on the card.
 
 ### Jellyfin
 
 | Tool | What it does |
 |---|---|
 | Clean Jellyfin image cache | Jellyfin keeps one image per item, so there is nothing to prune. This asks each server to clean its cache of resized copies. |
-| Reset Jellyfin images | Deletes the chosen image types of every item and has the server fetch its own again. |
+| Reset Jellyfin images | Deletes the chosen image types of every item and has the server fetch its own again. Episode cards are one of the types, off until you tick it. |
 
 ## Arr Renamer
 
