@@ -27,7 +27,7 @@ The project is heavily inspired by [DAPS](https://github.com/Drazzilb08/daps) an
 | [GDrives](GDrives) | Subscribe to community poster and artwork drives and sync them. |
 | [Asset Search](Asset-Search) | Search the synced drives and see what each one offers for a title. |
 | [Asset Upload](Asset-Upload) | Send posters and artwork straight to Plex and Jellyfin, by webhook or on demand. |
-| [Overlays](Overlays) | Badges drawn onto posters: airing status, rating, content rating, streaming service, resolution, audio and edition. |
+| [Overlays](Overlays) | Badges drawn onto posters: airing status, rating, content rating, streaming service, resolution, audio, languages and edition. |
 | [Tools](Tools) | Maintenance jobs: clean up Plex uploads, reset images, the Arr Renamer and the Arr Upgrader. |
 | [Requests](Community-Requests) | The shared board where the community asks poster makers for missing posters. |
 | [IDarr](IDarr) | For poster makers: tag your files with the right ids, rename them and sync them to your own drive. |

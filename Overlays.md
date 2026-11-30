@@ -1,6 +1,6 @@
 # Overlays
 
-Overlays draw badges straight onto the posters on your media servers: whether a show is airing, its score, its age rating, where it streams, its resolution, its audio and its edition. Some types can also badge [episode cards](#episode-cards).
+Overlays draw badges straight onto the posters on your media servers: whether a show is airing, its score, its age rating, where it streams, its resolution, its audio, its languages and its edition. Some types can also badge [episode cards](#episode-cards).
 
 ![Overlays](images/overlays.png)
 
@@ -120,6 +120,27 @@ The audio format: Dolby Atmos, DTS:X, TrueHD, AAC and so on.
 - **Compact** keeps every badge on one line, **Standard** stacks the Atmos ones on two, **Lettering** (pictured) is white lettering sized by its height.
 - Each codec is looked for in the audio track titles and in the file name. When several are found, the one with the highest priority in the **Codecs** table is the badge.
 
+### Languages
+
+![Languages](images/overlays-languages.png)
+
+A flag and a code for each language a title has audio in: EN, JA and so on. It can read the subtitles instead.
+
+| Section | What it sets |
+|---|---|
+| Text | **Language code** writes the code to the right of the flag, to the left of it, or hides it so the flags stand alone. **Lowercase** writes `en` instead of `EN`. The font, size and color are the code's. |
+| Flags | **Style** picks the look: Round is round flags in a rounded box, Square is square flags in a square box, Half is square flags in a rounded box. **Flag height** sizes the flags, **Most shown** is how many languages one badge can hold, and **Layout** stacks them or puts them side by side. |
+| Read from | Audio tracks or subtitles. The languages are the ones your media server reports for the file's tracks. A track with no language set draws nothing. |
+| Share (%) | A show or season gets a language when at least this share of its episodes has it. |
+| Backdrop | The box behind each flag and its code. **Min** is the width of every box, so the badges line up from poster to poster. A code too wide for it gets a wider box. |
+| Custom flags | Replace a bundled flag with your own image. Round and Square each have their own flags. Half draws the square ones. |
+| Languages | One row per language: a switch, the code that is written, the country whose flag it gets, and a priority. |
+
+- A new overlay starts with six languages switched on: English, German, French, Spanish, Portuguese and Japanese. The **Languages** table holds 79 more to switch on.
+- The languages found are drawn highest priority first. When a title has more than **Most shown**, the ones with the highest priority are kept.
+- Any language can take another country's flag (the United Kingdom's for English, Brazil's for Portuguese) and another code.
+- To show audio and subtitles on the same poster, add a second Languages overlay, set its **Read from** to Subtitles and move it to another corner. Every Languages overlay that covers a library draws its own badge there.
+
 ### Edition
 
 ![Edition](images/overlays-edition.png)
@@ -130,7 +151,7 @@ Movies only: Director's Cut, Extended, IMAX and so on, read from the `{edition-.
 
 An episode card is the image a media server shows for one episode. A card overlay draws badges on it.
 
-**Which types.** Rating, Resolution, Audio, Custom and Episode Info can badge cards. In one of those types, **Add Card Overlay** adds an overlay for cards. It gets its own tab, marked **Cards**, with its own position, look and TV libraries. A poster overlay and a card overlay of the same type do not affect each other.
+**Which types.** Rating, Resolution, Audio, Languages, Custom and Episode Info can badge cards. In one of those types, **Add Card Overlay** adds an overlay for cards. It gets its own tab, marked **Cards**, with its own position, look and TV libraries. A poster overlay and a card overlay of the same type do not affect each other.
 
 | A card overlay | How it differs from a poster overlay |
 |---|---|
@@ -174,6 +195,21 @@ With **Custom wording** on, the text takes variables that are filled in for each
 | `<<originally_available[%b %d, %Y]>>` | The air date, in the format between the brackets. |
 | `<<audience_rating>>` | The server's audience score. |
 
+**Custom badges on cards.** A Custom card overlay picks episodes with conditions. On a card, each condition reads either the episode or its show:
+
+- A condition marked **(show)** reads the episode's show: its labels, genre, collections, Sonarr tag, and everything from TMDB and the lists. Every episode of a matching show gets the badge.
+- Every other condition reads the episode itself: its title, air date, ratings, file, video and audio.
+- Conditions that only fit a movie (Radarr tag, Edition, Has an edition, TMDB collection) are not offered.
+
+Four conditions exist for cards only:
+
+| Condition | What it reads |
+|---|---|
+| Label or tag | A Plex label or a Jellyfin tag on the episode itself. Plex has no box for an episode's labels, so they are set by other tools. Jellyfin copies a tag you add to a show onto all of its episodes. |
+| Finale (Sonarr) | Whether the episode is a season finale, a mid-season finale or a series finale. The marks come from Sonarr (version 4). For a show Sonarr does not have they come from TheTVDB, when a TheTVDB API Key is set on [Settings](Settings). An episode with no mark is not a finale. |
+| Season number | The episode's season. Specials are season 0. |
+| Episode number | The episode's number in its season. |
+
 **What gets badged.**
 
 - An episode whose card [Asset Upload](Asset-Upload) sent is badged on that card. Your file on disk stays clean.
@@ -192,3 +228,9 @@ You do not have to place badges inside the lines yourself. On a Jellyfin server 
 ## Scheduling
 
 Add a schedule with the task **Overlays** in [Settings](Settings) → Scheduling to keep airing badges current between uploads.
+
+## Credits
+
+The Resolution, Audio and Streaming badges, the Credits Scenes icon and the Languages flags include [Kometa](https://github.com/Kometa-Team/Kometa)'s default overlay images. They were created by Yozora, Bullmoose20 and Sohjiro, with Cpt Kuesel on the flags and base images by Magic815.
+
+The other badges were made for PosterFlow.
