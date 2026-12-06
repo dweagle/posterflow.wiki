@@ -28,7 +28,7 @@ For Sonarr and Radarr, every instance has its own profiles, so a 4K instance can
 
 **Episode cards.** A new Clean up Plex uploads profile has Episode cards ticked. A profile saved before episode cards existed keeps its own choices, so tick it there. In Reset Plex images the Episode cards switch is off until you tick it. After a card reset, the next Asset Upload run sends your card files again, and the next [Overlays](Overlays) run badges cards again where a card overlay applies.
 
-**Only PosterFlow's.** Both reset tools have an **Only PosterFlow's** switch, off by default. Off, every item is reset, including images other apps uploaded. On, only the images PosterFlow uploaded or badged are reset, and other apps' work is left alone. Items PosterFlow never touched are skipped without asking the server.
+**Only PosterFlow's.** Every reset tool has an **Only PosterFlow's** switch, off by default. Off, every item is reset, including images other apps uploaded. On, only the images PosterFlow uploaded or badged are reset, and other apps' work is left alone. Items PosterFlow never touched are skipped without asking the server.
 
 **Check every item.** Reset Plex images has a **Check every item** switch, off by default. Off, with the Metadata folder set, an item with no uploaded file on disk is skipped. On, Plex is asked about every item, which is slower. Turn it on when items show a blank image: that happens when the upload Plex was showing is gone from disk, so the folder is empty although Plex still points at it. Without a Metadata folder every item is asked anyway.
 
@@ -40,6 +40,14 @@ For Sonarr and Radarr, every instance has its own profiles, so a 4K instance can
 |---|---|
 | Clean Jellyfin image cache | Jellyfin keeps one image per item, so there is nothing to prune. This asks each server to clean its cache of resized copies. |
 | Reset Jellyfin images | Deletes the chosen image types of every item and has the server fetch its own again. Episode cards are one of the types, off until you tick it. |
+
+### Tofa
+
+| Tool | What it does |
+|---|---|
+| Reset Tofa images | Puts the chosen image types of every item back to Tofa's own. An uploaded image is deleted from Tofa, which then shows its own again. An image picked in Tofa is unlocked and refreshed. Episode cards are one of the types, off until you tick it. |
+
+PosterFlow's earlier upload is deleted from Tofa when the next one goes up, so there is nothing to clean up.
 
 ## Arr Renamer
 

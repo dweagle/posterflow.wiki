@@ -59,7 +59,7 @@ An episode card is the image shown for one episode. Artwork drives can carry the
 
 With Episode Cards switched off, `S01E01` files in the destination are left alone: they are never placed, uploaded as a poster, bordered or removed. The same goes for season backgrounds (`Season01_background.jpg`) and for artwork under other names Kometa reads, such as `fanart.jpg` or `clearlogo.png`.
 
-**Library Selection** picks which libraries of each media server the renamer works for. Only media from ticked libraries is processed.
+**Library Selection** picks which libraries of each media server the renamer works for. Only media from ticked libraries is processed. When you add a media server, its libraries are ticked here and in Unmatched Assets for you.
 
 **Manual Media** adds movies or shows that are on your media server but not managed by Radarr or Sonarr, so they are included in renaming, borders, unmatched detection and upload.
 

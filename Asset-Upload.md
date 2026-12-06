@@ -1,6 +1,6 @@
 # Asset Upload
 
-Asset Upload sends posters and artwork from your destination folder straight to Plex and Jellyfin. It can react to webhooks as new media arrives, or run on demand. It has three sections, chosen with the buttons at the top. **Setup Walkthrough** explains the webhook setup step by step.
+Asset Upload sends posters and artwork from your destination folder straight to Plex, Jellyfin and Tofa. It can react to webhooks as new media arrives, or run on demand. It has three sections, chosen with the buttons at the top. **Setup Walkthrough** explains the webhook setup step by step.
 
 ## Webhook / Upload Settings
 
@@ -12,7 +12,7 @@ With webhooks, Radarr, Sonarr or your media server tell PosterFlow when somethin
 
 | Setting | What it does |
 |---|---|
-| Endpoint | The URL to paste into Radarr, Sonarr, Plex or Jellyfin. Each Radarr and Sonarr instance has its own URL, so an upload goes to the right libraries. If the app has a password, the URL carries a token. |
+| Endpoint | The URL to paste into Radarr, Sonarr, Plex, Jellyfin or Tofa. Each Radarr and Sonarr instance has its own URL, so an upload goes to the right libraries. If the app has a password, the URL carries a token. |
 | Enable webhook processing | The master switch. |
 | Remove Overlay label after upload | Takes Kometa's Overlay label off the item, so Kometa applies its overlays again. |
 | Upload artwork alongside posters | Also sends logos, backgrounds and square art. |
@@ -23,6 +23,22 @@ With webhooks, Radarr, Sonarr or your media server tell PosterFlow when somethin
 | Upload delay | A pause between uploads, in milliseconds. |
 
 Events that never mean new media, such as renames, grabs, health checks and deletes, are ignored.
+
+**Where the URL goes.** Each sender has its own URL in the Setup Walkthrough, with a Copy button.
+
+![Setup Walkthrough](images/asset-upload-walkthrough.png)
+
+| Sender | Where to set it up |
+|---|---|
+| Radarr | Settings → Connect → Webhook. Method POST. Tick On File Import and On File Upgrade only. |
+| Sonarr | Settings → Connect → Webhook. Method POST. Tick On Import Complete only. |
+| Plex | Account → Webhooks → Add Webhook. Needs Plex Pass. |
+| Jellyfin | The Webhook plugin → Add Generic Destination. Tick Item Added, the Movies, Series, Seasons and Episodes item types, and Send All Properties. |
+| Tofa | Server → Notifications → Add destination → Any URL. Tick New movies and New episodes only, keep When to send on As it happens, and leave the JSON body empty. |
+
+Radarr and Sonarr are the usual senders. A media server can send the webhook itself, which also works without Radarr and Sonarr.
+
+Tofa sends a title a minute or two after its files land, and a show's new episodes as one message. A whole library import names no title, so it is ignored. Tofa's Test button counts under Test events in Webhook Stats.
 
 **Upload Settings** are used by manual runs, scheduled runs and the Workflow's Asset Upload step. Webhook uploads use Webhook Settings instead.
 

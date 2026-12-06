@@ -10,7 +10,7 @@ Overlays draw badges straight onto the posters on your media servers: whether a 
 - Badges go on whenever [Asset Upload](Asset-Upload) sends a poster: in the Workflow, on a webhook, or on a single upload.
 - A badge that has gone stale (a show that started airing, a score that changed) is refreshed by the next upload run, by a schedule, or by **Apply Changes**.
 - Turning overlays off and removing them uploads the clean posters again.
-- An item with no PosterFlow poster is left alone, unless **Badge items with no Posterflow poster** is on. Then the badge is drawn on the poster the server already has, and removing overlays puts the server's own poster back.
+- An item with no PosterFlow poster is left alone, unless **Badge items with no Posterflow poster** is on. Then the badge is drawn on the poster the server already has, and removing overlays puts the server's own poster back. This happens on **Apply Changes**, on a schedule, at the end of a full Asset Upload run, and when a webhook brings the title in.
 
 A TMDB API key (on [Settings](Settings) → General) is needed for airing status, streaming and the TMDB score.
 
@@ -22,6 +22,7 @@ A TMDB API key (on [Settings](Settings) → General) is needed for airing status
 | Libraries | Which libraries get badges at all. |
 | Badge items with no Posterflow poster | See above. |
 | Badge episodes with no Posterflow card | The same choice for episode cards. See [Episode cards](#episode-cards). |
+| Badge video frames too | Also badges an episode that only shows a frame from the video. Grayed out while the switch before it is off. See [Episode cards](#episode-cards). |
 | Clean up Plex uploads after badging | After a badge goes up, removes the superseded uploads from the item in Plex. Needs the Plex Metadata folder set on [Tools](Tools). |
 
 | Button | What it does |
@@ -72,7 +73,7 @@ The score as a number on a colored box.
 
 | Section | What it sets |
 |---|---|
-| Source | Which score to show: one your media server holds, with TMDB as a fallback when the server has none. |
+| Source | Which score to show: one your media server holds (Plex, Jellyfin or Tofa), with TMDB as a fallback when the server has none. |
 | Number | Decimals (8.4 or 8), and a score below which no badge is drawn. |
 | Tiers | Top, High, Mid and Low: the lowest score for each tier and its color. |
 
@@ -95,7 +96,7 @@ The logo of the service that streams the title, from TMDB's listings.
 | Section | What it sets |
 |---|---|
 | Logo | White logos or the services' own colors, plain or with an outline, and the width. |
-| Availability | The two-letter region to check (US, GB, CA, AU), which kinds of listing count (subscription, free, with ads, rent, buy), and what a title on no service gets. |
+| Availability | The two-letter region to check (US, GB, CA, AU), which kinds of listing count (subscription, free, with ads, rent, buy), and what a title on no service gets: nothing, the logo of the media server it is on, or always the Plex, Jellyfin or Tofa logo. |
 | Services | Which services are used and their priority when a title is on several. |
 
 ### Resolution
@@ -160,7 +161,7 @@ An episode card is the image a media server shows for one episode. A card overla
 | Border link | None. Cards get no border. |
 | Seasons | Not offered. A card belongs to one episode. |
 
-**Episode Info** is a type for cards only. It writes the season and episode number on each card, with the air date and the episode's name if you want them. You pick the badge from choices, in three boxes:
+**Episode Info** is a type for cards only. It writes the season and episode number on each card, with the air date and the episode's name if you want them. The name can come in a second language too. You pick the badge from choices, in four boxes:
 
 ![Episode Info](images/overlays-episode-info.png)
 
@@ -170,12 +171,17 @@ An episode card is the image a media server shows for one episode. A card overla
 | Episode number | Date style | How the air date is written: `Jul 19, 2024`, `19 Jul 2024`, or in numbers as `07/19/2024`, `19/07/2024`, `07-19-2024`, `19-07-2024` or `2024-07-19`. Each style in numbers is also offered without leading zeros, for example `7/5/2024`. An episode with no air date on the server gets its number alone. |
 | Episode number | Between them | What stands between the number and the air date. |
 | Episode number | Custom wording | Swaps the format for a text box where you type the badge yourself. The name's settings are grayed out while it is on. |
-| Episode name | Position | Not shown, after the number, before it, or on a line of its own above or below it. An episode the server only calls `Episode 5` or `TBA` keeps its number alone. |
+| Episode name | Position | Not shown, after the number, before it, or on a line of its own above or below it. A name the server made up is left out, so the number goes alone: `Episode 5` until the episode has aired, `TBA` or `TBD` until 7 days after. Past that, it is taken as the episode's real name, the way some shows name their episodes. With the number written as `Episode 5` too, it is written once. |
 | Episode name | Between them | What stands between the number and the name on one line: a dot, a dash, a colon, a bar or a space. |
-| Episode name | Split at | A name longer than this many characters goes over two rows, broken at a word so the rows come out even. The default is 30. 0 never splits a name. |
+| Episode name | Split at | A name longer than this many characters goes over two rows, broken at a word so the rows come out even. The default is 30. 0 never splits a name. A Japanese, Korean or Chinese character counts as two. |
 | Episode name | Cut at | A name longer than this many characters is cut short. 0, the default, keeps every name whole. A name is cut first and split after. |
 | Episode name | Spacing | Moves the number and the name further apart, in px of a 1920×1080 card. A negative number brings them closer. On one line it widens the space on each side of the separator. With the name above or below, it widens the space between the number and the name. The rows of a split name keep their own spacing. |
-| Specials | Specials too | Whether the Specials season gets the badge. |
+| Episode name | Size | The name's own text size, in px of a 1920×1080 card. 0 gives it the number's size, the one the Text box sets. |
+| Second language | Position | Writes the episode's name in a second language: not shown, below the name, above the name, or in place of the name. It follows the name, so the name has to be shown. Needs a TMDB API key. |
+| Second language | Language | **Original language** is the one each show was made in: Japanese for an anime, Korean for a Korean drama. Or pick one of 28 languages. The ones most shows are made in come first. |
+| Second language | Size | The second name's own text size, when it sits above or below the name. 0 gives it the name's size. |
+| Episodes | Specials too | Whether the Specials season gets the badge. |
+| Episodes | Posterflow cards too | Whether an episode that has a PosterFlow card gets the badge. Switch it off when your cards already carry the episode's number or name. Other overlays still badge those cards. |
 | Text | All capitals | Writes the whole badge in capitals: the number, the air date and the name. It sits in the Text box, beside the text color. |
 
 A badge with the name above or below the number, or with a split name, has more than one row. The rows line up on the side the badge is anchored to, or in the middle when it is centered.
@@ -183,6 +189,15 @@ A badge with the name above or below the number, or with a split name, has more 
 A name too wide for the card gets smaller, so the badge stays at least 35 px in from the card's sides. Only the name shrinks: the number and the air date keep their size. The badge is measured in the font you picked, so it works the same for any font. A badge anchored to one side keeps the far side 35 px in and stays at its own offset on the near side. A name written with `<<title>>` in custom wording shrinks the same way.
 
 On a Jellyfin server the name gets smaller until the badge is 35 px inside the dotted lines of the preview instead. See **Jellyfin's episode list** below.
+
+**The second language.** The second name comes from TMDB.
+
+- An episode TMDB has no name for in that language keeps the name it has.
+- When the second language is the one your library is already in, no second name is added. An English show in an English library stays as it is.
+- A second name that reads the same as the name is left out.
+- Japanese, Korean and Chinese are written in each language's own character shapes.
+- Arabic, Hebrew, Thai and Indian scripts are not written.
+- A second name too wide for the card gets smaller by itself, the same way the name does.
 
 With **Custom wording** on, the text takes variables that are filled in for each episode. An episode missing one of them gets no badge.
 
@@ -205,7 +220,7 @@ Four conditions exist for cards only:
 
 | Condition | What it reads |
 |---|---|
-| Label or tag | A Plex label or a Jellyfin tag on the episode itself. Plex has no box for an episode's labels, so they are set by other tools. Jellyfin copies a tag you add to a show onto all of its episodes. |
+| Label or tag | A Plex label or a Jellyfin tag on the episode itself. Plex has no box for an episode's labels, so they are set by other tools. Jellyfin copies a tag you add to a show onto all of its episodes. Tofa has no labels or tags, so this never matches there. |
 | Finale (Sonarr) | Whether the episode is a season finale, a mid-season finale or a series finale. The marks come from Sonarr (version 4). For a show Sonarr does not have they come from TheTVDB, when a TheTVDB API Key is set on [Settings](Settings). An episode with no mark is not a finale. |
 | Season number | The episode's season. Specials are season 0. |
 | Episode number | The episode's number in its season. |
@@ -213,17 +228,20 @@ Four conditions exist for cards only:
 **What gets badged.**
 
 - An episode whose card [Asset Upload](Asset-Upload) sent is badged on that card. Your file on disk stays clean.
-- Any other episode is left alone, unless **Badge episodes with no Posterflow card** is on. Then the badge is drawn on the card the server already has. That covers an episode with a card file in your destination folder that was never uploaded, for example while episode card uploads are off.
-- Switching that off again gives those episodes the server's own card back on the next run.
+- Any other episode is left alone, unless **Badge episodes with no Posterflow card** is on. Then the badge is drawn on the card the server already has. That covers an episode with a card file in your destination folder that was never uploaded, for example while episode card uploads are off. Switching it off again gives those episodes the server's own card back on the next run.
+- Some episodes have no real card on the server, only a frame it cut from the video. With **Badge video frames too** on, such an episode is badged on the frame. Every run then checks whether the server has a real card now and moves the badge to it. With it off, the episode waits for a real card. This works on Plex and Tofa. A frame Jellyfin grabbed is left alone: the episode is badged once Jellyfin's providers have a card for it.
+- An episode the server has no image for at all is left alone until it has one.
+- A webhook for a new episode badges it the same way, once the media server has scanned the episode in. The job waits for that, using **Retry attempts** and **Retry delay** on [Asset Upload](Asset-Upload).
+- When a card for an episode reaches your drives later, the next upload sends it with the badges drawn on it. From then on the episode is badged on your card, not on the server's.
 - A card is kept up to date like a poster: a changed badge, a changed card file, or a card replaced on the server is drawn and sent again.
 
 **Edge band on a card.** With the Backdrop style set to Edge band, a card overlay has an **Edge** setting: Top or Bottom. From the bottom the band fades upward, the mirror of the top one, and its offset is counted from the bottom. A card gets one band per edge, even when several overlays ask for one. On posters the band is always at the top.
 
 **Jellyfin's episode list.** Jellyfin's episode list shows only the middle of a card. It cuts 150 px off each side, and 218 px on phones and narrow windows. Its other views show the whole card. The card preview draws both limits as lines when the overlay reaches a Jellyfin library: dashed for 150 px, dotted for 218 px.
 
-You do not have to place badges inside the lines yourself. On a Jellyfin server PosterFlow moves every card badge in so it stays 35 px inside the dotted lines, and a long episode name gets smaller to fit there. A badge already inside stays where you put it. Plex shows the whole card, so there a badge stays at its own spot. One overlay can cover both servers: the same episode's card is then drawn for each, and the two can differ. The preview shows the badge where you put it, which is how Plex shows it.
+You do not have to place badges inside the lines yourself. On a Jellyfin server PosterFlow moves every card badge in so it stays 35 px inside the dotted lines, and a long episode name gets smaller to fit there. A badge already inside stays where you put it. Plex shows the whole card, and so does Tofa's web app, so there a badge stays at its own spot. One overlay can cover both servers: the same episode's card is then drawn for each, and the two can differ. The preview shows the badge where you put it, which is how Plex shows it.
 
-**Removing and resetting.** **Remove All** also puts back the cards that were badged. **Clean Up Plex** at the top of this page tidies old card uploads along with the posters. **Reset Posters** works on posters only. To reset episode cards use **Reset Plex images** or **Reset Jellyfin images** on the [Tools](Tools) page, with **Episode cards** ticked.
+**Removing and resetting.** **Remove All** also puts back the cards that were badged. **Clean Up Plex** at the top of this page tidies old card uploads along with the posters. **Reset Posters** works on posters only. To reset episode cards use **Reset Plex images**, **Reset Jellyfin images** or **Reset Tofa images** on the [Tools](Tools) page, with **Episode cards** ticked.
 
 ## Scheduling
 
@@ -232,5 +250,7 @@ Add a schedule with the task **Overlays** in [Settings](Settings) → Scheduling
 ## Credits
 
 The Resolution, Audio and Streaming badges, the Credits Scenes icon and the Languages flags include [Kometa](https://github.com/Kometa-Team/Kometa)'s default overlay images. They were created by Yozora, Bullmoose20 and Sohjiro, with Cpt Kuesel on the flags and base images by Magic815.
+
+The Streaming badge's Tofa logo is drawn from [Tofa](https://tofa.tv)'s own logo, with its name set in Inter, and is used with Tofa's permission.
 
 The other badges were made for PosterFlow.

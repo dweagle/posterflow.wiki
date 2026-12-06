@@ -67,13 +67,15 @@ A schedule can be switched off without deleting it.
 
 | Section | What to enter |
 |---|---|
-| Media Servers | Each Plex or Jellyfin server: a name, its URL, and a Plex token or Jellyfin API key. |
+| Media Servers | Each Plex, Jellyfin or Tofa server: a name, its URL, and a Plex token, a Jellyfin API key or a Tofa API key. |
 | Sonarr Instances | Each Sonarr: a name, its URL (with the base URL if you set one) and its API key. |
 | Radarr Instances | The same for Radarr. |
 
 The buttons on each instance edit it, test the connection, save it and remove it. A media server also has **Manage libraries**, to choose which of its libraries PosterFlow works with.
 
-**Source movies & shows from media server libraries** lets the renamer, the unmatched check and the cleanup match against your Plex and Jellyfin libraries directly. It works without Radarr and Sonarr, or beside them for libraries they do not manage.
+**Source movies & shows from media server libraries** lets the renamer, the unmatched check and the cleanup match against your Plex, Jellyfin and Tofa libraries directly. It works without Radarr and Sonarr, or beside them for libraries they do not manage.
+
+**Tofa.** Create the API key in Tofa under Settings → API keys. Choose Full admin or Metadata and artwork edits. The second is all PosterFlow needs. Tofa takes posters, backgrounds, logos, season posters and episode cards. It has no square art and no logo on a collection, so those are skipped. It has no labels or tags either, so a rule or a condition that reads a label never matches a Tofa item.
 
 ## Rclone
 
