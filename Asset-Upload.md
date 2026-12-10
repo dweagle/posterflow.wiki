@@ -24,7 +24,7 @@ With webhooks, Radarr, Sonarr or your media server tell PosterFlow when somethin
 
 Events that never mean new media, such as renames, grabs, health checks and deletes, are ignored.
 
-**Where the URL goes.** Each sender has its own URL in the Setup Walkthrough, with a Copy button.
+**Where the URL goes.** Each sender has its own URL in the Setup Walkthrough, with a Copy button. A URL copied from an older version, with `plex-upload` in it, keeps working.
 
 ![Setup Walkthrough](images/asset-upload-walkthrough.png)
 

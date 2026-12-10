@@ -24,7 +24,7 @@ Debug lines are only written while **Debug Mode** is on, under [Settings](Settin
 
 Every job writes its own log, grouped by the kind of job:
 
-Workflow, Single Drive Sync, Sync All Drives, Asset Renamer, Border Replacer, Overlays, Tools, Unmatched Assets, IDarr, Artwork Pull and Asset Upload.
+Workflow, Drive Sync (One Drive), Drive Sync (All), Asset Renamer, Border Replacer, Overlays, Tools, Unmatched Assets, IDarr, Artwork Pull and Asset Upload.
 
 - Click a group to open or close it. Each entry shows the job number, when it ran and the log's size.
 - Click an entry to read it on the right. The download button saves it as a file.

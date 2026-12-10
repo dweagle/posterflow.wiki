@@ -55,7 +55,7 @@ On Discord, the **Global Ping Target** sets who is mentioned, and each feature c
 
 | Field | Choices |
 |---|---|
-| Task | Poster Workflow, Poster Drive Sync, Artwork Drive Sync, Asset Renamer, Unmatched Assets, Border Replacer, Overlays, Tool, IDarr, Maker Monitor, Backup. |
+| Task | Workflow, Poster Drive Sync, Artwork Drive Sync, Asset Renamer, Unmatched Assets, Border Replacer, Overlays, Tool, IDarr, Maker Monitor, Backup. |
 | What it runs | Depends on the task: which workflow, which drives, which tool with its instance and profile, which IDarr target. |
 | When | Hourly at a chosen minute, daily, several times a day, weekly, on chosen days, monthly, or a cron expression. |
 
@@ -133,7 +133,7 @@ A script receives three environment variables:
 
 | Variable | Value |
 |---|---|
-| `POSTERFLOW_JOB` | Which job finished, for example `poster_workflow`. |
+| `POSTERFLOW_JOB` | Which job finished: `sync_one`, `sync_all`, `workflow`, `asset_renamer`, `border_replacer`, `overlays` or `unmatched_assets`. |
 | `POSTERFLOW_STATUS` | `success` or `failure`. |
 | `POSTERFLOW_TRIGGERED_BY` | `manual` or `scheduled`. |
 

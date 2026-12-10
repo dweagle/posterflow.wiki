@@ -47,7 +47,7 @@ IDarr uploads to your own Google Drive, which needs the **OAuth client** set up 
 
 | Setting | What it does |
 |---|---|
-| Show in Poster Workflow | Adds an IDarr rename as step 1 of the Workflow on [Asset Manager](Asset-Manager). |
+| Show in Workflow | Adds an IDarr rename as step 1 of the Workflow on [Asset Manager](Asset-Manager). |
 | Cache Frequency Days | How long a TMDB lookup is kept before it is refreshed. |
 | TVDB Rehydrate Days | How often the TVDB fallback data is refreshed. |
 | Duplicates Retention Days | Deletes files in the duplicates folder older than this at the start of each run. 0 keeps them forever. |
