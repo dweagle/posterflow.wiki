@@ -49,6 +49,7 @@ IDarr uploads to your own Google Drive, which needs the **OAuth client** set up 
 |---|---|
 | Show in Workflow | Adds an IDarr rename as step 1 of the Workflow on [Asset Manager](Asset-Manager). |
 | Cache Frequency Days | How long a TMDB lookup is kept before it is refreshed. |
+| Recheck Limit | The most titles a run rechecks once they pass Cache Frequency Days, longest unchecked first. The rest wait for later runs. Counted per sync folder. Blank means no limit. |
 | TVDB Rehydrate Days | How often the TVDB fallback data is refreshed. |
 | Duplicates Retention Days | Deletes files in the duplicates folder older than this at the start of each run. 0 keeps them forever. |
 | Run Limit | An optional cap on files handled per run. |
