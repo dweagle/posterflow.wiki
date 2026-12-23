@@ -49,7 +49,7 @@ On Discord, the **Global Ping Target** sets who is mentioned, and each feature c
 
 ![Scheduling](images/settings-scheduling.png)
 
-**Schedule Timezone** sets the timezone schedules run in. By default it follows the container's `TZ`.
+**Schedule Timezone** sets the timezone schedules run in. Overlays that show a date, like a status badge that says a show airs today, count their days in it too. By default it follows the container's `TZ`.
 
 **Scheduled Tasks** lists your schedules. **Add Schedule** makes one:
 

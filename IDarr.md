@@ -26,7 +26,31 @@ IDarr uploads to your own Google Drive, which needs the **OAuth client** set up 
 
 **Episode cards.** An Assets Drive target can hold a `cards/` folder beside `logos/`, `backgrounds/` and `squareart/`. A card's file name ends with its episode, like `Show (2020) - S01E01.jpg`. IDarr looks the show up once for all of its cards, adds the ids, and keeps the episode at the end of the name. Cards are saved as JPG. A file in `cards/` whose name ends with no episode is skipped. A card dropped on Quick Add goes to `cards/` by its name.
 
-**Pending Matches.** Files IDarr could not match by itself wait here. Open one to pick the right title from the candidates, or dismiss it.
+**Pending Matches.** Files IDarr could not match by itself wait here.
+
+A file counts as matched only when it has a TMDB id. A file with only a TVDB or IMDb id in its name waits here too, so you can see that TMDB has no listing for it yet. It keeps the ids it has in its name while it waits. A file whose TMDB id is no longer on TMDB has that id taken off and waits here as well.
+
+Each title is one card with its poster and its file names. A long list shows the first three names. Click **+N more** to see the rest.
+
+| Button | What it does |
+|---|---|
+| Resolve | Opens the title so you can pick a match or enter its ids. |
+| Dismiss | Takes the title off the list. It comes back on the next run if it is still unmatched. |
+| Ignore | Adds the title to Ignored Titles. IDarr stops looking it up. |
+
+**Resolving a title.** The popup shows the poster, the file names, links to the title's TVDB and IMDb pages, and the candidates TMDB found. For a show's files the search returns TV shows only.
+
+- Pick a candidate when one is right.
+- Open **Manual Resolution** to enter a TMDB id yourself. Pick the Media Type with it, because movies and shows share the same numbers.
+- When TMDB has no listing, resolve with the TVDB or IMDb id alone. The ids from the file names are already filled in. The title then counts as matched and stays out of Pending.
+
+| Button | What it does |
+|---|---|
+| Resolve | Saves the match. The file is renamed on the next run. |
+| Resolve & Rename | Saves the match and renames the file now. |
+| Resolve & Close, Resolve & Next | Shown when more than one title is waiting. Save and close, or save and open the next one. |
+
+**A waiting title is looked up again.** IDarr searches TMDB for it once every Cache Frequency Days. When TMDB lists it, the file gets its TMDB id, is renamed and leaves Pending by itself. A title you kept by its TVDB or IMDb id gets the TMDB id the same way.
 
 **Run & Cache Actions.** Maintenance for when something went wrong:
 

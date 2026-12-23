@@ -54,3 +54,11 @@ The Season Premieres Monitor looks ahead for season premieres and flags the ones
 | Configure | How many days ahead to look, how long a missed premiere stays listed, and which drives are checked. |
 | Scheduling | Opens [Settings](Settings) → Scheduling, to run it on a schedule with the task **Maker Monitor**. |
 | Discord | Opens the notification settings for the monitor's summary. |
+
+The number on the Monitor tab is the same as the one on the sidebar: the premieres that still need a poster. Each of those has its own buttons:
+
+| Button | What it does |
+|---|---|
+| Remind later | Leaves the premiere out of the count and the summary until a week, 3 days or the day before it starts. |
+| Dismiss | Leaves it out of the count and the summary for good. |
+| Restore | Brings a dismissed or waiting premiere back. |

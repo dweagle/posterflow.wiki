@@ -188,7 +188,7 @@ A badge with the name above or below the number, or with a split name, has more 
 
 A name too wide for the card gets smaller, so the badge stays at least 35 px in from the card's sides. Only the name shrinks: the number and the air date keep their size. The badge is measured in the font you picked, so it works the same for any font. A badge anchored to one side keeps the far side 35 px in and stays at its own offset on the near side. A name written with `<<title>>` in custom wording shrinks the same way.
 
-On a Jellyfin server the name gets smaller until the badge is 35 px inside the dotted lines of the preview instead. See **Jellyfin's episode list** below.
+On a Jellyfin server the name gets smaller until the badge is 35 px inside the dotted lines of the preview instead, unless the overlay's **Move badges inside the dotted lines on Jellyfin** box is unticked. See **Jellyfin's episode list** below.
 
 **The second language.** The second name comes from TMDB.
 
@@ -239,7 +239,9 @@ Four conditions exist for cards only:
 
 **Jellyfin's episode list.** Jellyfin's episode list shows only the middle of a card. It cuts 150 px off each side, and 218 px on phones and narrow windows. Its other views show the whole card. The card preview draws both limits as lines when the overlay reaches a Jellyfin library: dashed for 150 px, dotted for 218 px.
 
-You do not have to place badges inside the lines yourself. On a Jellyfin server PosterFlow moves every card badge in so it stays 35 px inside the dotted lines, and a long episode name gets smaller to fit there. A badge already inside stays where you put it. Plex shows the whole card, and so does Tofa's web app, so there a badge stays at its own spot. One overlay can cover both servers: the same episode's card is then drawn for each, and the two can differ. The preview shows the badge where you put it, which is how Plex shows it.
+You do not have to place badges inside the lines yourself. Under the preview, each card overlay that reaches a Jellyfin library has a **Move badges inside the dotted lines on Jellyfin** box, ticked by default. Ticked: on a Jellyfin server PosterFlow moves the overlay's badges in so they stay 35 px inside the dotted lines, and a long episode name gets smaller to fit there. A badge already inside stays where you put it. Unticked: the overlay's badges stay where you put them on Jellyfin too, and the episode list cuts off whatever is outside the lines. The box is per overlay, so a corner badge can stay in its corner while the episode name is kept in view. Changing it redraws that overlay's Jellyfin cards on the next run.
+
+Plex shows the whole card, and so does Tofa's web app, so there a badge stays at its own spot either way. One overlay can cover both servers: the same episode's card is then drawn for each, and the two can differ. The preview shows the badge where you put it, which is how Plex shows it.
 
 **Removing and resetting.** **Remove All** also puts back the cards that were badged. **Clean Up Plex** at the top of this page tidies old card uploads along with the posters. **Reset Posters** works on posters only. To reset episode cards use **Reset Plex images**, **Reset Jellyfin images** or **Reset Tofa images** on the [Tools](Tools) page, with **Episode cards** ticked.
 
